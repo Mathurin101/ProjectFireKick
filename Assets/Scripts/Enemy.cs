@@ -4,18 +4,18 @@ public class Enemy : MonoBehaviour
 {
 
     [Header("Stats")]
-    [SerializeField] GameObject Fireball;
-    [SerializeField] float MinFireBallsCD = 1f;
-    [SerializeField] float MaxFireBallsCD = 10f;
+    [SerializeField] GameObject fireball;
+    [SerializeField] float minFireBallsCD = 1f;
+    [SerializeField] float maxFireBallsCD = 10f;
 
     [Header("Debug")]
     [SerializeField] bool CanShootForever = true;
-    [SerializeField] int FireBallsPerRound = 10;
+    [SerializeField] int fireballsPerRound = 10;
 
     private float ShootingTimer = 0;
     private float ShootCoolDown = 1f;
 
-    private int FireBallCounter = 0;
+    private int fireballCounter = 0;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -36,18 +36,18 @@ public class Enemy : MonoBehaviour
         if (ShootCoolDown <= ShootingTimer && CanShootForever)
         {
 
-            Instantiate(Fireball, new Vector3(transform.position.x - 1, transform.position.y, transform.position.z), transform.rotation); //, transform.forward
+            Instantiate(fireball, new Vector3(transform.position.x - 1, transform.position.y, transform.position.z), transform.rotation); //, transform.forward
 
             //resets the shootingTimer
             ShootingTimer = 0;
-            FireBallCounter++;
-            if (FireBallCounter == FireBallsPerRound && (MaxFireBallsCD - 0.1f) > MinFireBallsCD)
+            fireballCounter++;
+            if (fireballCounter == fireballsPerRound && (maxFireBallsCD - 0.1f) > minFireBallsCD)
             {
-                MaxFireBallsCD -= 0.1f;
-                Debug.Log("MaxFireBallsCD: " + MaxFireBallsCD);
-                FireBallCounter = 0;
+                maxFireBallsCD -= 0.1f;
+                Debug.Log("maxFireBallsCD: " + maxFireBallsCD);
+                fireballCounter = 0;
             }
-            ShootCoolDown = Random.Range(MinFireBallsCD, MaxFireBallsCD);
+            ShootCoolDown = Random.Range(minFireBallsCD, maxFireBallsCD);
             Debug.Log("ShootCoolDown: " + ShootCoolDown);
         }
     }

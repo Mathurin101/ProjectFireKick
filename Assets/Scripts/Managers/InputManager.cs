@@ -5,15 +5,15 @@ public class InputManager : MonoBehaviour
 {
     public static InputManager instance;
 
-    [SerializeField] InputActionAsset InputActions;
-    [SerializeField] string ActionMapName = "Player";
+    [SerializeField] InputActionAsset inputActions;
+    [SerializeField] string actionMapName = "Player";
 
     //used to clear the memory that was allocated to the Inputaction
     private InputActionRebindingExtensions.RebindingOperation RebindOperationCache;
 
-    private void OnEnable() => InputActions.FindActionMap(ActionMapName).Enable();
+    private void OnEnable() => inputActions.FindActionMap(actionMapName).Enable();
 
-    private void OnDisable() => InputActions.FindActionMap(ActionMapName).Disable();
+    private void OnDisable() => inputActions.FindActionMap(actionMapName).Disable();
 
 
     void Awake()
@@ -24,45 +24,39 @@ public class InputManager : MonoBehaviour
         }
     }
 
-    public void SwitchActionMapName(string MapName)
+    public void SwitchactionMapName(string mapName)
     {
-        InputActions.Disable();
-        ActionMapName = MapName;
-        InputActions.FindActionMap(ActionMapName).Enable();
+        inputActions.Disable();
+        actionMapName = mapName;
+        inputActions.FindActionMap(actionMapName).Enable();
     }
 
-    public InputAction GetAction(string MapName, string ActionName) => InputActions.FindActionMap(MapName).FindAction(ActionName);
+    public InputAction GetAction(string mapName, string actionName) => inputActions.FindActionMap(mapName).FindAction(actionName);
 
-    public InputAction GetAction(string ActionName) => InputActions.FindActionMap(ActionMapName).FindAction(ActionName);
+    public InputAction GetAction(string actionName) => inputActions.FindActionMap(actionMapName).FindAction(actionName);
 
-    public string GetActionKeyName(InputAction InputtedAction) => GetActionKeyName(InputActionReference.Create(InputtedAction));
+    public string GetActionKeyName(InputAction inputtedAction) => GetActionKeyName(InputActionReference.Create(inputtedAction));
 
-    public string GetActionKeyName(InputActionReference InputtedActionRef)
+    public string GetActionKeyName(InputActionReference inputtedActionRef)
     {
         //get the current index of the controlls the player is currently using which will be at zero
-        int BindindIndex = InputtedActionRef.action.GetBindingIndexForControl(InputtedActionRef.action.controls[0]);
+        int BindindIndex = inputtedActionRef.action.GetBindingIndexForControl(inputtedActionRef.action.controls[0]);
 
-        return InputControlPath.ToHumanReadableString(InputtedActionRef.action.bindings[BindindIndex].effectivePath,
+        return InputControlPath.ToHumanReadableString(inputtedActionRef.action.bindings[BindindIndex].effectivePath,
         InputControlPath.HumanReadableStringOptions.OmitDevice);//will get the letter of the key/controls
     }
 
-    public void StartRebinding(InputActionReference InputtedAction)
+    public void StartRebinding(InputActionReference inputtedAction)
     {
-        //RebindOperationCache = InputtedAction.action.performinteractiveRebinding()
+        //RebindOperationCache = inputtedAction.action.performinteractiveRebinding()
         //.withControllsExcluding("Mouse")// listen to everything besides mouse input
         //.OnMatchWaitForAnother(0.1f) //a timer to wait just in case 
         //.OnComplete(Operation => OnRebindComplete()) // when the rebinding is done it will run the method in the lambda
         //.start() //to make all of the previous things occur;
     }
-    public void StartRebinding(InputAction InputtedAction)
+    public void StartRebinding(InputAction inputtedAction)
     {
-        //InputActionReference inputActionRef = InputActionReference.Create(InputtedAction);
-
-        //RebindOperationCache = InputtedAction.action.performinteractiveRebinding()
-        //.withControllsExcluding("Mouse")// listen to everything besides mouse input
-        //.OnMatchWaitForAnother(0.1f) //a timer to wait just in case 
-        //.OnComplete(Operation => OnRebindComplete()) // when the rebinding is done it will run the method in the lambda
-        //.start() //to make all of the previous things occur;
+        StartRebinding(InputActionReference.Create(inputtedAction));
     }
 
     //void OnRebindComplete()

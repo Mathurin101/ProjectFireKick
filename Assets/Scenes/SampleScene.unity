@@ -880,8 +880,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Player
   HP: 3
   kickBoxDuration: 0.1
-  KickBox: {fileID: 196344015}
-  HPDisplay: {fileID: 1256968955}
+  kickBox: {fileID: 196344015}
+  hpDisplay: {fileID: 1256968955}
 --- !u!1 &549493052
 GameObject:
   m_ObjectHideFlags: 0
@@ -1095,8 +1095,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3c4dd0ebdf8fa9c46b9ce9f7807cbbc5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::InputManager
-  InputActions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
-  ActionMapName: Kicking
+  inputActions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
+  actionMapName: Kicking
 --- !u!1 &792299599
 GameObject:
   m_ObjectHideFlags: 0
@@ -1525,11 +1525,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3efd02ec21cea4e4685c222959baf549, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Enemy
-  Fireball: {fileID: 7654138498143825568, guid: fdec3a204a8674d4e9d31715b85e5b6b, type: 3}
-  MinFireBallsCD: 0.1
-  MaxFireBallsCD: 5
-  CanShootForever: 0
-  FireBallsPerRound: 10
+  fireball: {fileID: 7654138498143825568, guid: fdec3a204a8674d4e9d31715b85e5b6b, type: 3}
+  minFireBallsCD: 1
+  maxFireBallsCD: 10
+  CanShootForever: 1
+  fireballsPerRound: 10
 --- !u!1 &1668894973
 GameObject:
   m_ObjectHideFlags: 0

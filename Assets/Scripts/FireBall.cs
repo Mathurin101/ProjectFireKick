@@ -2,7 +2,7 @@ using UnityEngine;
 
 public class FireBall : MonoBehaviour
 {
-    [SerializeField] int Damage;
+    [SerializeField] int damage;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -38,7 +38,7 @@ public class FireBall : MonoBehaviour
 
             IDamage PlayerHP = other.GetComponent<IDamage>();
 
-            PlayerHP.TakeDamage(Damage);
+            PlayerHP.TakeDamage(damage);
         }
 
         Destroy(gameObject);
