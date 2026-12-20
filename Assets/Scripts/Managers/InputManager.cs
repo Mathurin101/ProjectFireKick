@@ -6,19 +6,15 @@ public class InputManager : MonoBehaviour
     public static InputManager instance;
 
     [SerializeField] InputActionAsset InputActions;
-    [SerializeField] string ActionMapName;
+    [SerializeField] string ActionMapName = "Player";
 
     //used to clear the memory that was allocated to the Inputaction
     private InputActionRebindingExtensions.RebindingOperation RebindOperationCache;
 
-    private void OnEnable()
-    {
-        InputActions.FindActionMap(ActionMapName).Enable();
-    }
-    private void OnDisable()
-    {
-        InputActions.FindActionMap(ActionMapName).Disable();
-    }
+    private void OnEnable() => InputActions.FindActionMap(ActionMapName).Enable();
+
+    private void OnDisable() => InputActions.FindActionMap(ActionMapName).Disable();
+
 
     void Awake()
     {
@@ -30,26 +26,18 @@ public class InputManager : MonoBehaviour
 
     public void SwitchActionMapName(string MapName)
     {
+        InputActions.Disable();
         ActionMapName = MapName;
+        InputActions.FindActionMap(ActionMapName).Enable();
     }
 
-    public InputAction GetAction(string ActionName)
-    {
-        return InputActions.FindActionMap(ActionMapName).FindAction(ActionName);
-    }
+    public InputAction GetAction(string MapName, string ActionName) => InputActions.FindActionMap(MapName).FindAction(ActionName);
 
-    public string GetActionName(InputAction InputtedAction)
-    {
-        InputActionReference inputActionRef = InputActionReference.Create(InputtedAction);
+    public InputAction GetAction(string ActionName) => InputActions.FindActionMap(ActionMapName).FindAction(ActionName);
 
-        //get the current index of the controlls the player is currently using which will be at zero
-        int BindindIndex = inputActionRef.action.GetBindingIndexForControl(inputActionRef.action.controls[0]);
+    public string GetActionKeyName(InputAction InputtedAction) => GetActionKeyName(InputActionReference.Create(InputtedAction));
 
-        return InputControlPath.ToHumanReadableString(inputActionRef.action.bindings[BindindIndex].effectivePath,
-        InputControlPath.HumanReadableStringOptions.OmitDevice);//will get the letter of the key/controls
-    }
-
-    public string GetActionName(InputActionReference InputtedActionRef)
+    public string GetActionKeyName(InputActionReference InputtedActionRef)
     {
         //get the current index of the controlls the player is currently using which will be at zero
         int BindindIndex = InputtedActionRef.action.GetBindingIndexForControl(InputtedActionRef.action.controls[0]);

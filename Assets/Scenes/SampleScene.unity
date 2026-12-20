@@ -1092,9 +1092,9 @@ MonoBehaviour:
   m_GameObject: {fileID: 786644579}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 0bafab06a934e1c488cefe2bdaeb91bc, type: 3}
+  m_Script: {fileID: 11500000, guid: 3c4dd0ebdf8fa9c46b9ce9f7807cbbc5, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::ImputManager
+  m_EditorClassIdentifier: Assembly-CSharp::InputManager
   InputActions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   ActionMapName: Kicking
 --- !u!1 &792299599
@@ -1528,7 +1528,7 @@ MonoBehaviour:
   Fireball: {fileID: 7654138498143825568, guid: fdec3a204a8674d4e9d31715b85e5b6b, type: 3}
   MinFireBallsCD: 0.1
   MaxFireBallsCD: 5
-  CanShootForever: 1
+  CanShootForever: 0
   FireBallsPerRound: 10
 --- !u!1 &1668894973
 GameObject:
@@ -1903,9 +1903,9 @@ SceneRoots:
   - {fileID: 330585546}
   - {fileID: 410087041}
   - {fileID: 832575519}
+  - {fileID: 675623417}
   - {fileID: 943150814}
   - {fileID: 1717426208}
   - {fileID: 514120886}
   - {fileID: 1537367751}
-  - {fileID: 675623417}
   - {fileID: 2038767155}

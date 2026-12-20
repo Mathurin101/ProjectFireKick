@@ -40,12 +40,12 @@ public class Player : MonoBehaviour, IDamage
     }
 
 
-    void Kicking()
+    void Kicking()//InputAction.CallbackContext context if i were to KickAction.performed += Kicking;
     {
-        if (KickAction.WasPressedThisFrame() && (IsHit || HasKicked))
+        if (KickAction.WasPressedThisFrame() && (IsHit || HasKicked))//KickAction.WasPressedThisFrame() && (IsHit || HasKicked)
         {
             // Debug.Log("Player kicked");
-            Debug.Log("Kick is " + InputManager.instance.GetActionName(KickAction));
+            Debug.Log("Kick is " + InputManager.instance.GetActionKeyName(KickAction));
 
             //make the hit box active
             KickBox.SetActive(true);
@@ -62,7 +62,7 @@ public class Player : MonoBehaviour, IDamage
     {
         HP -= DamageTaken;
         IsHit = true;
-
+        HasKicked = false;
         HPDisplay.text = HP.ToString();
     }
 
