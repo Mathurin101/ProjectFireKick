@@ -2,25 +2,24 @@ using UnityEngine;
 
 public class KickBoxAction : MonoBehaviour
 {
-    public bool ItHitBall;
+    public delegate void HitBallEventHandler(bool gotHit);
+    public event HitBallEventHandler OnHitBall;
 
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    void OnDisable()
     {
-
+        //OnHitBall?.Invoke(false);
+        OnHitBall = null;
     }
-
-    // Update is called once per frame
-    void Update()
+    void OnEnable()
     {
-
+        OnHitBall?.Invoke(false);
     }
 
     private void OnTriggerEnter(Collider other)
     {
         if (other.CompareTag("Projectile"))
         {
-            ItHitBall = true;
+            OnHitBall?.Invoke(true);
             GameManager.instance.IncreaseFireKickedCounter();
         }
     }

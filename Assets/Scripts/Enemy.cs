@@ -44,11 +44,11 @@ public class Enemy : MonoBehaviour
             if (fireballCounter == fireballsPerRound && (maxFireBallsCD - 0.1f) > minFireBallsCD)
             {
                 maxFireBallsCD -= 0.1f;
-                Debug.Log("maxFireBallsCD: " + maxFireBallsCD);
+                //Debug.Log("maxFireBallsCD: " + maxFireBallsCD);
                 fireballCounter = 0;
             }
             ShootCoolDown = Random.Range(minFireBallsCD, maxFireBallsCD);
-            Debug.Log("ShootCoolDown: " + ShootCoolDown);
+            // Debug.Log("ShootCoolDown: " + ShootCoolDown);
         }
     }
 

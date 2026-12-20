@@ -27,14 +27,14 @@ public class FireBall : MonoBehaviour
         //if it touches the kick
         if (other.CompareTag("Kick"))
         {
-            Debug.Log("it touched the kick");
+            //Debug.Log("it touched the kick");
 
         }
 
         //if it touches the player
         if (other.CompareTag("Player"))
         {
-            Debug.Log("it touched the player");
+            // Debug.Log("it touched the player");
 
             IDamage PlayerHP = other.GetComponent<IDamage>();
 

@@ -24,7 +24,7 @@ public class InputManager : MonoBehaviour
         }
     }
 
-    public void SwitchactionMapName(string mapName)
+    public void SwitchActionMapName(string mapName)
     {
         inputActions.Disable();
         actionMapName = mapName;
