@@ -28,24 +28,19 @@ public class Player : MonoBehaviour, IDamage
         hpDisplay.text = HP.ToString();
         kickAction.performed += Kicking;
         kickBox.GetComponent<KickBoxAction>().OnHitBall += HandleHitBall;
-
     }
 
     // Update is called once per frame
     void Update()
     {
-        Debug.Log("wasKickSuccesful: " + wasKickSuccesful + ", wasHit: " + wasHit);
-    }
 
+    }
 
     void Kicking(InputAction.CallbackContext context)// if i were to kickAction.performed += Kicking;
     {
 
         if (wasHit || wasKickSuccesful)//kickAction.WasPressedThisFrame() && (IsHit || hasKicked)
         {
-            // Debug.Log("Player kicked");
-            //Debug.Log("Kick is " + InputManager.instance.GetActionKeyName(kickAction));
-
             //make the hit box active
             kickBox.SetActive(true);
 
@@ -69,12 +64,7 @@ public class Player : MonoBehaviour, IDamage
     {
         yield return new WaitForSeconds(kickBoxDuration);
         kickBox.SetActive(false);
-        kickBox.GetComponent<KickBoxAction>().OnHitBall += HandleHitBall;
     }
 
-    void HandleHitBall(bool gotHit)
-    {
-        wasKickSuccesful = gotHit;
-        Debug.Log("wasKickSuccesful? set? " + wasKickSuccesful);
-    }
+    void HandleHitBall(bool gotHit) => wasKickSuccesful = gotHit;
 }

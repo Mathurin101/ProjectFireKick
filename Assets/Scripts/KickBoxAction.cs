@@ -5,15 +5,9 @@ public class KickBoxAction : MonoBehaviour
     public delegate void HitBallEventHandler(bool gotHit);
     public event HitBallEventHandler OnHitBall;
 
-    void OnDisable()
-    {
-        //OnHitBall?.Invoke(false);
-        OnHitBall = null;
-    }
-    void OnEnable()
-    {
-        OnHitBall?.Invoke(false);
-    }
+    void OnDisable() => OnHitBall = null;
+
+    void OnEnable() => OnHitBall?.Invoke(false);
 
     private void OnTriggerEnter(Collider other)
     {
