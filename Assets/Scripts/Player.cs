@@ -2,6 +2,7 @@ using System.Collections;
 using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.UI;
 
 public class Player : MonoBehaviour, IDamage
 {
@@ -10,10 +11,12 @@ public class Player : MonoBehaviour, IDamage
     [SerializeField] int HP = 3;
     [SerializeField] float kickBoxDuration = 1.6f;
 
-
     [Header("GameObjects")]
     [SerializeField] GameObject kickBox;
     [SerializeField] TextMeshProUGUI hpDisplay;
+
+    [Header("Debug")]
+    [SerializeField] bool canKickForever = false;
 
     private bool wasHit = false;
     private bool wasKickSuccesful = true;
@@ -28,6 +31,7 @@ public class Player : MonoBehaviour, IDamage
         hpDisplay.text = HP.ToString();
         kickAction.performed += Kicking;
         kickBox.GetComponent<KickBoxAction>().OnHitBall += HandleHitBall;
+
     }
 
     // Update is called once per frame
@@ -39,7 +43,7 @@ public class Player : MonoBehaviour, IDamage
     void Kicking(InputAction.CallbackContext context)// if i were to kickAction.performed += Kicking;
     {
 
-        if (wasHit || wasKickSuccesful)//kickAction.WasPressedThisFrame() && (IsHit || hasKicked)
+        if (wasHit || wasKickSuccesful || canKickForever)//kickAction.WasPressedThisFrame() && (IsHit || hasKicked)
         {
             //make the hit box active
             kickBox.SetActive(true);

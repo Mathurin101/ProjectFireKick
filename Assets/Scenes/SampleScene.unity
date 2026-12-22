@@ -244,7 +244,50 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 91a3bbbe4ba058145aa4c19d92dcf164, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::KickBoxAction
-  ItHitBall: 0
+--- !u!1 &270734385
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 270734386}
+  - component: {fileID: 270734387}
+  m_Layer: 0
+  m_Name: SaveManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &270734386
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 270734385}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 943150814}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &270734387
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 270734385}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e80d71e26a5e1254ebc5ac0be72bb953, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SaveManager
 --- !u!1 &330585543
 GameObject:
   m_ObjectHideFlags: 0
@@ -882,6 +925,7 @@ MonoBehaviour:
   kickBoxDuration: 0.1
   kickBox: {fileID: 196344015}
   hpDisplay: {fileID: 1256968955}
+  canKickForever: 1
 --- !u!1 &549493052
 GameObject:
   m_ObjectHideFlags: 0
@@ -1214,6 +1258,7 @@ Transform:
   m_Children:
   - {fileID: 993003456}
   - {fileID: 786644580}
+  - {fileID: 270734386}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &993003455
@@ -1528,7 +1573,7 @@ MonoBehaviour:
   fireball: {fileID: 7654138498143825568, guid: fdec3a204a8674d4e9d31715b85e5b6b, type: 3}
   minFireBallsCD: 1
   maxFireBallsCD: 10
-  CanShootForever: 1
+  CanShootForever: 0
   fireballsPerRound: 10
 --- !u!1 &1668894973
 GameObject:

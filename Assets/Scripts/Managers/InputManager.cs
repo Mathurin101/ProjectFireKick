@@ -8,6 +8,7 @@ public class InputManager : MonoBehaviour
     [SerializeField] InputActionAsset inputActions;
     [SerializeField] string actionMapName = "Player";
 
+
     //used to clear the memory that was allocated to the Inputaction
     private InputActionRebindingExtensions.RebindingOperation RebindOperationCache;
 
@@ -23,6 +24,13 @@ public class InputManager : MonoBehaviour
             instance = this;
         }
     }
+    void Start()
+    {
+        if (SaveManager.instance.GetInputAssets() != null)
+        {
+            inputActions = SaveManager.instance.GetInputAssets();
+        }
+    }
 
     public void SwitchActionMapName(string mapName)
     {
@@ -31,11 +39,16 @@ public class InputManager : MonoBehaviour
         inputActions.FindActionMap(actionMapName).Enable();
     }
 
+    public InputActionAsset GetInputActionAsset() => inputActions;
+    public InputActionAsset SetInputActionAsset(InputActionAsset NewActionAsset) => inputActions = NewActionAsset;
+
     public InputAction GetAction(string mapName, string actionName) => inputActions.FindActionMap(mapName).FindAction(actionName);
 
     public InputAction GetAction(string actionName) => inputActions.FindActionMap(actionMapName).FindAction(actionName);
 
     public string GetActionKeyName(InputAction inputtedAction) => GetActionKeyName(InputActionReference.Create(inputtedAction));
+
+    public string GetActionKeyName(string actionName) => GetActionKeyName(InputActionReference.Create(inputActions.FindActionMap(actionMapName).FindAction(actionName)));
 
     public string GetActionKeyName(InputActionReference inputtedActionRef)
     {
@@ -48,21 +61,25 @@ public class InputManager : MonoBehaviour
 
     public void StartRebinding(InputActionReference inputtedAction)
     {
-        //RebindOperationCache = inputtedAction.action.performinteractiveRebinding()
-        //.withControllsExcluding("Mouse")// listen to everything besides mouse input
-        //.OnMatchWaitForAnother(0.1f) //a timer to wait just in case 
-        //.OnComplete(Operation => OnRebindComplete()) // when the rebinding is done it will run the method in the lambda
-        //.start() //to make all of the previous things occur;
+        SwitchActionMapName("EmptyMap");
+        RebindOperationCache = inputtedAction.action.PerformInteractiveRebinding()
+        .WithControlsExcluding("Mouse")// listen to everything besides mouse input
+        .OnMatchWaitForAnother(0.1f) //a timer to wait just in case 
+        .OnComplete(Operation => OnRebindComplete()) // when the rebinding is done it will run the method in the lambda
+        .Start(); //to make all of the previous things occur;
+
+        SwitchActionMapName("Kicking");
     }
+
     public void StartRebinding(InputAction inputtedAction)
     {
         StartRebinding(InputActionReference.Create(inputtedAction));
     }
 
-    //void OnRebindComplete()
-    //{
-    //RebindOperationCache.dispose();
-    //}
+    void OnRebindComplete()
+    {
+        RebindOperationCache.Dispose();
+    }
 
 
 

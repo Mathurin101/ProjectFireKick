@@ -1067,9 +1067,9 @@
                     "priority": 0
                 },
                 {
-                    "name": "Menu",
+                    "name": "BackToGame",
                     "type": "Button",
-                    "id": "41b9cc43-d965-4828-8a8b-aa54a83e152d",
+                    "id": "2387098b-b0cb-4b14-88df-777927e2283d",
                     "expectedControlType": "",
                     "processors": "",
                     "interactions": "",
@@ -1077,9 +1077,9 @@
                     "priority": 0
                 },
                 {
-                    "name": "BackToGame",
+                    "name": "Poo Poo",
                     "type": "Button",
-                    "id": "2387098b-b0cb-4b14-88df-777927e2283d",
+                    "id": "5151b4f4-f004-468e-b61c-dbcf21b8f2fa",
                     "expectedControlType": "",
                     "processors": "",
                     "interactions": "",
@@ -1189,23 +1189,52 @@
                 },
                 {
                     "name": "",
-                    "id": "e8e1f862-9be5-47f2-b26b-751e8f1fe1ba",
-                    "path": "<Keyboard>/q",
-                    "interactions": "",
-                    "processors": "",
-                    "groups": "",
-                    "action": "Menu",
-                    "isComposite": false,
-                    "isPartOfComposite": false
-                },
-                {
-                    "name": "",
                     "id": "4646e226-f7e2-44b5-a383-e41f8c6fbe9b",
                     "path": "<Keyboard>/e",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
                     "action": "BackToGame",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "b092ba59-ebba-44aa-8a33-0cee32fc78c3",
+                    "path": "<Keyboard>/p",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Poo Poo",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                }
+            ]
+        },
+        {
+            "name": "EmptyMap",
+            "id": "28f1bb98-d54b-4d34-8faa-bfafbe611862",
+            "actions": [
+                {
+                    "name": "New action",
+                    "type": "Button",
+                    "id": "ce11f0a4-b67d-4dfe-b3d5-2e77e22cda44",
+                    "expectedControlType": "Button",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false,
+                    "priority": 0
+                }
+            ],
+            "bindings": [
+                {
+                    "name": "",
+                    "id": "4eca5a33-914c-4ac5-9dc7-aec36a04dc2f",
+                    "path": "",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "New action",
                     "isComposite": false,
                     "isPartOfComposite": false
                 }
